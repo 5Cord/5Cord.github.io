@@ -34,6 +34,29 @@ $indent100: 7.7%;
     }
 }
 
+.hero_sub {
+    text-align: center;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
+    color: #555;
+    max-width: 640px;
+    margin: 0 auto $indent30;
+}
+
+.stack_group {
+    margin-top: 28px;
+}
+
+.stack_group_title {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 14px;
+}
+
 .container_myFace {
     text-align: center;
 
@@ -76,6 +99,28 @@ $indent100: 7.7%;
     &_orange { background: #ffedd5; } // Git
     &_pink   { background: #fde8e8; } // HTML, SCSS, BEM, Figma
     &_gray   { background: #e5e7eb; } // PHP, Linux
+}
+
+// Каскадное появление бейджей: задержка задаётся inline через animation-delay
+@keyframes badgeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+:global(.reveal) .point_stack {
+    opacity: 0;
+}
+
+:global(.reveal_visible) .point_stack {
+    animation: badgeIn 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :global(.reveal) .point_stack,
+    :global(.reveal_visible) .point_stack {
+        opacity: 1;
+        animation: none;
+    }
 }
 
 .container_experience { margin-top: $indent30; }
@@ -168,12 +213,14 @@ footer {
 @media only screen and (max-width: 600px) {
     .container {
         padding: 100px 18px 60px;
+    }
 
-        h1 b { display: none; }
+    .hero_sub {
+        font-size: 0.95rem;
+        padding: 0 6px;
     }
 
     .container_stack {
-        transform: rotate(355deg);
         width: 100%;
     }
 

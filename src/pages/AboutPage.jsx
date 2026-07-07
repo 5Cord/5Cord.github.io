@@ -3,46 +3,69 @@ import iconG from '../image/iconG.png';
 import MyFaceBig from '../image/bigFace.png';
 import cl from './AboutStyle.module.scss';
 import Star from '../image/Star.svg';
+import Reveal from '../widgers/Reveal';
+
+const STACK_GROUPS = [
+    {
+        title: 'Основной стек',
+        items: [
+            ['React', 'blue'], ['Next.js', 'blue'], ['Redux', 'blue'], ['Zustand', 'blue'],
+            ['TypeScript', 'yellow'], ['JavaScript', 'yellow'],
+        ],
+    },
+    {
+        title: 'Бэкенд и данные',
+        items: [
+            ['Node.js', 'green'], ['Express', 'green'],
+            ['PostgreSQL', 'purple'], ['MongoDB', 'purple'], ['SQL', 'purple'],
+            ['REST API', 'purple'], ['WebSockets', 'purple'], ['Socket.io', 'purple'],
+        ],
+    },
+    {
+        title: 'Инструменты и вёрстка',
+        items: [
+            ['HTML', 'pink'], ['SCSS', 'pink'], ['BEM', 'pink'], ['Figma', 'pink'],
+            ['Vite', 'green'], ['npm', 'green'], ['Git', 'orange'],
+            ['Sentry', 'gray'], ['PHP', 'gray'], ['Linux', 'gray'],
+        ],
+    },
+];
 
 function About() {
     return (
         <>
             <div className={cl.container}>
-                <h1> <b>Привет!</b> Я молодой <br></br>
-                    Frontend developer</h1>
+                <h1><b>Frontend-разработчик</b><br />
+                    с 4 годами коммерческого опыта</h1>
+                <p className={cl.hero_sub}>
+                    Дмитрий Вайтович. Сейчас — Газпром нефть НТЦ: делаю корпоративные
+                    веб-продукты на React, TypeScript и Node.js.
+                </p>
                 <div className={cl.container_myFace}><img src={MyFaceBig} alt="" /></div>
                 <div className={cl.container_tecnology}>
                     <h1>Стэк технологий</h1>
-                    <div className={cl.container_stack}>
-                        <div className={`${cl.point_stack} ${cl.point_stack_pink}`}>HTML</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_pink}`}>SCSS</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_pink}`}>BEM</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_pink}`}>Figma</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_yellow}`}>JavaScript</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_yellow}`}>TypeScript</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_blue}`}>React</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_blue}`}>Next.js</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_blue}`}>Redux</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_blue}`}>Zustand</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_green}`}>Vite</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_green}`}>Node.js</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_green}`}>Express</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_green}`}>npm</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_orange}`}>Git</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>REST API</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>WebSockets</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>Socket.io</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>MongoDB</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>PostgreSQL</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_purple}`}>SQL</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_gray}`}>Sentry</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_gray}`}>PHP</div>
-                        <div className={`${cl.point_stack} ${cl.point_stack_gray}`}>Linux</div>
-                    </div>
+                    {STACK_GROUPS.map((group, gIndex) => (
+                        <Reveal key={group.title} delay={gIndex * 80}>
+                            <div className={cl.stack_group}>
+                                <div className={cl.stack_group_title}>{group.title}</div>
+                                <div className={cl.container_stack}>
+                                    {group.items.map(([name, color], i) => (
+                                        <div
+                                            key={name}
+                                            className={`${cl.point_stack} ${cl[`point_stack_${color}`]}`}
+                                            style={{ animationDelay: `${i * 35}ms` }}
+                                        >
+                                            {name}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </Reveal>
+                    ))}
                 </div>
                 <div className={cl.container_experience}>
                     <h1>Опыт работы</h1>
-                    <div className={cl.container_experience_description}>
+                    <Reveal className={cl.container_experience_description}>
                         <p className={cl.title_experience}>Газпром нефть, НТЦ<br />Frontend-разработчик</p>
                         <div className={cl.cointainer_dates_work}>
                             <p className={cl.dates_work}>Ноябрь 2025 — настоящее время</p>
@@ -56,13 +79,13 @@ function About() {
                         <div className={cl.experience_stack}>
                             React 19 · Vite · Zustand · Socket.io · Node.js · Express · PostgreSQL
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
                 <div className={cl.startBetween}>
                     <img src={Star} alt="" />
                 </div>
                 <div className={cl.container_experience}>
-                    <div className={cl.container_experience_description}>
+                    <Reveal className={cl.container_experience_description}>
                         <p className={cl.title_experience}>Газпромнефть-Цифровые решения<br />Frontend-разработчик</p>
                         <div className={cl.cointainer_dates_work}>
                             <p className={cl.dates_work}>Июнь 2025 — Сентябрь 2025</p>
@@ -76,13 +99,13 @@ function About() {
                         <div className={cl.experience_stack}>
                             React · TypeScript · Redux · SCSS · Puppeteer · html2canvas · Sentry
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
                 <div className={cl.startBetween}>
                     <img src={Star} alt="" />
                 </div>
                 <div className={cl.container_experience}>
-                    <div className={cl.container_experience_description}>
+                    <Reveal className={cl.container_experience_description}>
                         <p className={cl.title_experience}>Primavera (ИП)<br />Frontend-разработчик</p>
                         <div className={cl.cointainer_dates_work}>
                             <p className={cl.dates_work}>Сентябрь 2023 — Ноябрь 2025</p>
@@ -96,13 +119,13 @@ function About() {
                         <div className={cl.experience_stack}>
                             React · JavaScript · Node.js · MongoDB · PHP · MySQL · REST API
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
                 <div className={cl.startBetween}>
                     <img src={Star} alt="" />
                 </div>
                 <div className={cl.container_experience}>
-                    <div className={cl.container_experience_description}>
+                    <Reveal className={cl.container_experience_description}>
                         <p className={cl.title_experience}>АО БелЗАН<br />Инженер-программист</p>
                         <div className={cl.cointainer_dates_work}>
                             <p className={cl.dates_work}>Август 2021 — Август 2022</p>
@@ -115,9 +138,9 @@ function About() {
                         <div className={cl.experience_stack}>
                             JavaScript · HTML · CSS · PHP · MySQL
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
-                <div className={cl.container_education}>
+                <Reveal className={cl.container_education}>
                     <h1>Образование</h1>
                     <div className={cl.education_item}>
                         <p className={cl.title_experience}>СПбГУТ им. Бонч-Бруевича</p>
@@ -150,7 +173,7 @@ function About() {
                         </div>
                         <p className={cl.education_spec}>React-разработчик</p>
                     </div>
-                </div>
+                </Reveal>
             </div>
             <footer>
                 <div className={cl.footer_text}>Frontend-developer</div>
