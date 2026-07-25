@@ -36,7 +36,7 @@ function Layout() {
                     </Link>
                     <div className={cl.header_actions}>
                         <a href="/CV.pdf" download="Vaytovich_Dmitriy_CV.pdf" className={cl.header_cv}>
-                            Скачать CV
+                            <span className={cl.header_cv_word}>Скачать </span>CV
                         </a>
                         <a href="https://t.me/vaydmitry" target="_blank" rel="noreferrer" className={cl.header_social}>
                             <img src={iconT} alt="Telegram" />

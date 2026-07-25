@@ -8,23 +8,24 @@
 
 .block_form {
     width: 580px;
-    background: #fff;
+    background: var(--surface);
     margin: 0 auto;
-    border: 1.5px solid #d0d0d0;
-    border-radius: 2px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
     animation: fadeUp 0.5s ease both;
 
     p {
         text-align: center;
         font-size: 2.2em;
         padding: 22px 0 14px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--text);
     }
 
     hr {
         border: none;
-        border-top: 1.5px solid #e0e0e0;
+        border-top: 1px solid var(--border);
         margin: 0;
     }
 
@@ -39,21 +40,22 @@
 .block_form input,
 .block_form textarea {
     width: 100%;
-    background: #f4f5f7;
-    border: 1.5px solid #ccc;
-    border-radius: 2px;
-    font-size: 1.2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    font-family: var(--font);
+    font-size: 1.05rem;
     padding: 14px 16px;
-    color: #333;
+    color: var(--text);
     outline: none;
     transition: border-color 0.25s, background 0.25s;
     box-sizing: border-box;
 
-    &::placeholder { color: #999; }
+    &::placeholder { color: var(--dim); }
 
     &:focus {
-        border-color: #555;
-        background: #fff;
+        border-color: var(--accent);
+        background: var(--bg);
     }
 }
 
@@ -65,17 +67,20 @@
 
 .block_form button {
     align-self: flex-start;
-    background: #1a1a1a;
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-accent);
     border: none;
-    border-radius: 2px;
-    padding: 13px 36px;
-    font-size: 1.15rem;
-    letter-spacing: 0.04em;
+    border-radius: var(--radius-pill);
+    padding: 14px 36px;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: background 0.2s, transform 0.15s;
 
-    &:hover  { background: #333; }
+    &:hover  { background: var(--accent-hover); }
     &:active { transform: scale(0.97); }
 }
 
@@ -85,8 +90,8 @@
     animation: fadeUp 0.3s ease both;
 }
 
-.msg_success { color: #2e7d32; }
-.msg_error   { color: #c62828; }
+.msg_success { color: var(--ok); }
+.msg_error   { color: var(--err); }
 
 @keyframes toastIn {
     from { opacity: 0; transform: translateY(-16px); }
@@ -99,12 +104,12 @@
     left: 50%;
     transform: translateX(-50%) !important;
     z-index: 999;
-    background: #1a1a1a;
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-accent);
     padding: 14px 28px;
-    border-radius: 2px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 1rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 0.9rem;
     font-weight: 500;
     letter-spacing: 0.03em;
     white-space: nowrap;

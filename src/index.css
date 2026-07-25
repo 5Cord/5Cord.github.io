@@ -1,3 +1,84 @@
+/* ─────────────────────────────────────────────────────────────
+   Темы. Переключение — атрибутом data-theme на <html>.
+   Тёмная (по умолчанию): палитра снята с diana-ovchar.ru.
+   Светлая: исходное оформление портфолио до редизайна.
+   ───────────────────────────────────────────────────────────── */
+
+:root,
+:root[data-theme='dark'] {
+    --bg: #0c0c0c;
+    --surface: #161616;
+    --surface-2: #232323;
+    --surface-blur: rgba(18, 18, 18, 0.94);
+    --border: #2a2a2a;
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --hover-veil: rgba(255, 255, 255, 0.07);
+
+    --text: #fafafa;
+    --text-2: #ececec;
+    --muted: #b4b4b4;
+    --muted-2: #757575;
+    --dim: #4b4b4b;
+
+    --accent: #842304;
+    --accent-hover: #661200;
+    /* Осветлённый акцент: #842304 на чёрном даёт всего 2:1 — для текста непригоден */
+    --accent-bright: #e2622c;
+    /* Цвет текста поверх заливки акцентом — не зависит от темы */
+    --on-accent: #fafafa;
+
+    --ok: #6cc26c;
+    --err: #e2622c;
+
+    /* Чёрные декоративные SVG и иконки инвертируются под тёмный фон */
+    --svg-invert: 1;
+    --photo-brightness: 1.15;
+    --icon-lift: 1.8;
+    --decor-opacity: 0.30;
+    --decor-opacity-soft: 0.22;
+}
+
+:root[data-theme='light'] {
+    --bg: #f0f0f0;
+    --surface: #ffffff;
+    --surface-2: #e2e2e2;
+    --surface-blur: rgba(255, 255, 255, 0.96);
+    --border: #d6d6d6;
+    --border-soft: rgba(0, 0, 0, 0.08);
+    --hover-veil: rgba(0, 0, 0, 0.06);
+
+    --text: #111111;
+    --text-2: #333333;
+    --muted: #555555;
+    --muted-2: #888888;
+    --dim: #aaaaaa;
+
+    --accent: #1c1c1c;
+    --accent-hover: #000000;
+    --accent-bright: #6b6b6b;
+    --on-accent: #fafafa;
+
+    --ok: #2e7d32;
+    --err: #c62828;
+
+    --svg-invert: 0;
+    --photo-brightness: 1;
+    --icon-lift: 1;
+    --decor-opacity: 1;
+    --decor-opacity-soft: 1;
+}
+
+:root {
+    --font: "Inter Tight", "Montserrat", sans-serif;
+    --radius-pill: 100px;
+    --radius-card: 4px;
+    color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
 /* Появление блоков при скролле (используется компонентом Reveal) */
 .reveal {
     opacity: 0;
@@ -17,4 +98,27 @@
         transform: none;
         transition: none;
     }
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dim);
 }

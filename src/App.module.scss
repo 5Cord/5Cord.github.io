@@ -11,10 +11,13 @@ html {
 body {
     margin: 0;
     padding: 0;
-    background-color: #F0F0F0;
-    font-family: "Montserrat", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
     font-optical-sizing: auto;
     font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .header {
@@ -29,13 +32,14 @@ body {
 
     a {
         text-decoration: none;
-        color: black;
+        color: var(--text);
     }
 
     .header_cv {
-        color: #fff;
+        color: var(--on-accent);
     }
 }
+
 
 .header_actions {
     display: flex;
@@ -45,26 +49,26 @@ body {
 }
 
 .header_cv {
-    background: #1c1c1c;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-size: 0.9rem;
+    background: var(--accent);
+    padding: 11px 26px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
 
     &:hover {
-        background: #000;
+        background: var(--accent-hover);
         transform: translateY(-1px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
 }
 
 .header_social img {
     display: block;
     width: 26px;
-    opacity: 0.55;
-    filter: grayscale(100%);
+    opacity: 0.5;
+    filter: grayscale(100%) invert(var(--svg-invert));
     transition: opacity 0.2s, transform 0.2s;
 
     &:hover {
@@ -81,11 +85,13 @@ body {
 
 .header_logo_text {
     font-size: clamp(2rem, 3.3vw, 4rem);
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--text);
 }
 
 .header_logo_img {
-    filter: grayscale(100%);
+    filter: grayscale(100%) brightness(var(--photo-brightness));
     transition: filter 0.3s;
 
     &:hover { filter: grayscale(0%); }
@@ -107,14 +113,14 @@ body {
     transition: background 0.2s;
 
     &:hover {
-        background: rgba(0, 0, 0, 0.06);
+        background: var(--hover-veil);
     }
 }
 
 .header_menu_pointMenu {
     width: 28px;
     height: 2px;
-    background: #1c1c1c;
+    background: var(--text-2);
     border-radius: 2px;
     transition: width 0.2s ease;
 
@@ -130,7 +136,11 @@ body {
 // Типографическая шкала: заголовок, подзаголовок, подпись
 .contrainer_center_text {
     font-size: clamp(2.2rem, 4.8vw, 4.4rem);
-    line-height: 1.15;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-align: center;
 }
 
 .contrainer_center_title {
@@ -138,18 +148,20 @@ body {
 }
 
 .project_type_badge {
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #888;
+    color: var(--accent-bright);
     margin-bottom: 8px;
 }
 
 .contrainer_center_down {
-    font-weight: bold;
+    font-weight: 400;
     font-size: clamp(1.3rem, 2.4vw, 2.2rem);
-    color: #333;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+    margin-top: 10px;
 }
 
 .hero_facts {
@@ -167,22 +179,23 @@ body {
     text-align: center;
 
     & + & {
-        border-left: 1px solid rgba(0, 0, 0, 0.12);
+        border-left: 1px solid var(--border);
         padding-left: clamp(20px, 3vw, 48px);
     }
 }
 
 .hero_fact_value {
     font-size: clamp(1.05rem, 1.6vw, 1.5rem);
-    font-weight: 700;
-    color: #1c1c1c;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-2);
 }
 
 .hero_fact_label {
-    font-size: clamp(0.7rem, 0.9vw, 0.85rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(0.68rem, 0.9vw, 0.8rem);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #888;
+    color: var(--muted-2);
 }
 
 @keyframes skeletonPulse {
@@ -192,8 +205,8 @@ body {
 }
 
 %skeleton-base {
-    background: #e2e2e2;
-    border-radius: 8px;
+    background: var(--surface-2);
+    border-radius: var(--radius-card);
     animation: skeletonPulse 1.4s ease-in-out infinite;
 }
 
@@ -228,8 +241,12 @@ body {
 .slide_preview {
     display: block;
     margin-top: 3vh;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.25s;
+
+    &:hover { border-color: var(--accent); }
 
     img {
         display: block;
@@ -272,13 +289,24 @@ body {
 }
 
 .case_label {
-    font-family: "Montserrat", sans-serif;
-    font-size: 13px;
+    font-family: var(--font);
+    font-size: 12px;
     font-weight: 500;
-    color: #1c1c1c;
-    opacity: 0.5;
-    letter-spacing: 0.08em;
+    color: var(--muted-2);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+}
+
+.case_arrow,
+.case_arrowPrev {
+    filter: invert(var(--svg-invert));
+    opacity: 0.65;
+    transition: opacity 0.2s;
+}
+
+.arrowCase:hover .case_arrow,
+.arrowCasePrev:hover .case_arrowPrev {
+    opacity: 1;
 }
 
 .case_arrowPrev {
@@ -293,6 +321,7 @@ body {
     overflow: hidden;
 }
 
+// Декоративные SVG нарисованы чёрным — на тёмном фоне инвертируем и приглушаем
 .star {
     position: absolute;
     background-color: transparent;
@@ -300,6 +329,8 @@ body {
     left: 50%;
     top: 0;
     width: 50vw;
+    filter: invert(var(--svg-invert));
+    opacity: var(--decor-opacity);
     transition: transform 0.12s ease-out;
     will-change: transform;
 }
@@ -307,9 +338,10 @@ body {
 .ringUp {
     position: absolute;
     left: 507px;
-    opacity: 1;
     top: -235px;
     width: 253px;
+    filter: invert(var(--svg-invert));
+    opacity: var(--decor-opacity-soft);
     transition: transform 0.08s ease-out;
     will-change: transform;
 }
@@ -317,36 +349,44 @@ body {
 .ringDown {
     position: absolute;
     left: -271px;
-    opacity: 1;
     top: 639px;
+    filter: invert(var(--svg-invert));
+    opacity: var(--decor-opacity-soft);
     transition: transform 0.10s ease-out;
     will-change: transform;
 }
 
 .button_viewProject {
     button {
-        font-weight: 100;
+        font-family: var(--font);
+        font-weight: 500;
+        color: var(--on-accent);
         display: flex;
         margin-top: 2.5vh;
-        background-color: #D9D9D9;
+        background-color: var(--accent);
         width: auto;
-        font-size: clamp(0.95rem, 1.3vw, 1.3rem);
+        font-size: clamp(0.85rem, 1.1vw, 1rem);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
         justify-content: center;
         align-items: center;
-        padding: 14px 44px;
+        padding: 15px 44px;
         gap: 14px;
         border: none;
-        border-radius: 6px;
+        border-radius: var(--radius-pill);
         margin-bottom: 1.5vh;
         cursor: pointer;
-        transition: background 0.2s;
+        transition: background 0.2s, transform 0.15s;
 
-        &:hover { background-color: #c8c8c8; }
+        &:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
     }
 
     img {
-        filter: grayscale(100%);
-        width: 28px;
+        filter: grayscale(100%) brightness(var(--icon-lift));
+        width: 24px;
         transition: filter 0.3s;
     }
 
@@ -354,19 +394,21 @@ body {
 }
 
 .button_viewProject_point {
-    background: #D9D9D9;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
     text-align: center;
-    font-size: 0.95rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    width: 130px;
-    height: 42px;
+    padding: 0 20px;
+    height: 38px;
     display: flex;
     margin: 3px;
     align-items: center;
     justify-content: center;
-    color: #444;
+    color: var(--muted);
 }
 
 .button_viewProject_block {
@@ -399,6 +441,28 @@ body {
     .slide_preview img {
         max-width: min(56vw, 640px);
         max-height: 34vh;
+    }
+}
+
+// Ниже 800px шапке тесно: кнопка ужимается до «CV», отступы сокращаются
+@media only screen and (max-width: 800px) {
+    .header_actions {
+        gap: 12px;
+        margin-right: 68px;
+    }
+
+    .header_cv {
+        padding: 9px 16px;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+    }
+
+    .header_cv_word {
+        display: none;
+    }
+
+    .header_social img {
+        width: 22px;
     }
 }
 
@@ -522,8 +586,9 @@ body {
         flex-direction: column;
         width: 321px;
         height: 180px;
-        background-color: #ffffff;
-        border-radius: 20px;
+        background-color: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
         margin-bottom: 20px;
         overflow: hidden;
         justify-content: flex-end;
@@ -535,7 +600,7 @@ body {
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.78) 100%);
+            background: linear-gradient(180deg, rgba(12, 12, 12, 0.35) 0%, rgba(12, 12, 12, 0.90) 100%);
             z-index: 1;
         }
     }
@@ -544,19 +609,22 @@ body {
         touch-action: pan-y;
     }
 
+    // Текст лежит поверх тёмного градиента на превью проекта,
+    // поэтому светлый в обеих темах — токены здесь неприменимы.
     .cont_block_text {
         z-index: 1;
-        font-weight: bold;
-        color: #fff;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #fafafa;
         margin: 14px;
     }
 
     .block_type {
         font-size: 0.6rem;
         font-weight: 500;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.75);
+        color: #e2622c;
         margin-top: 4px;
     }
 
@@ -570,13 +638,13 @@ body {
     .block_stack_tag {
         font-size: 0.6rem;
         font-weight: 500;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        padding: 3px 8px;
-        background: rgba(255, 255, 255, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 2px;
-        color: #fff;
+        padding: 4px 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius-pill);
+        color: #ececec;
     }
 
     .contrainer_center_title {

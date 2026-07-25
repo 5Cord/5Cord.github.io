@@ -1,5 +1,6 @@
 import cl from './MenuStyle.module.scss';
 import { Link } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
     { label: 'Проекты',  to: '/' },
@@ -30,6 +31,7 @@ function MainMenu({ show, onClose }) {
                     </div>
                 ))}
             </nav>
+            <ThemeToggle />
         </div>
     );
 }
