@@ -1,21 +1,22 @@
-# React + Vite
+# Портфолио Дмитрия Вайтовича
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сайт на React и Vite. Netlify публикует папку `build`; функции в `netlify/functions` обслуживают вход в админку и изображения проектов.
 
-Currently, two official plugins are available:
+## Настройка Netlify
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+В **Project configuration → Environment variables** добавьте переменные со scope **Functions**:
 
-```
-5Cord.github.io
+- `ADMIN_PASSWORD` — новый длинный пароль для `/admin`.
+- `ADMIN_SESSION_SECRET` — случайная строка длиной от 32 символов для подписи сессий.
 
-```
-```
-5Cord.github.io
+Обе переменные должны быть доступны в production. Не добавляйте их в `VITE_` переменные или в репозиторий. Существующую `VITE_API_URL` оставьте для API проектов и обращений. После изменения переменных сделайте новый deploy.
 
-```
-```
-5Cord.github.io
+## Изображения проектов
 
-```
+В `/admin` откройте проект и нажмите **«Выбрать изображение»** у нужного поля. Поддерживаются PNG, JPG, WebP и GIF до 4 МБ. После загрузки адрес `/media/...` появится в поле URL. Затем нажмите **«Сохранить»**, чтобы привязать изображение к проекту.
+
+Файлы хранятся в site-wide Netlify Blobs (`project-images`) и остаются доступными после новых deploy. Ранее сохранённые ссылки на сторонние хостинги продолжают работать, пока файлы там доступны; для переноса загрузите оригиналы через админку.
+
+Для локальной проверки функций запускайте сайт через Netlify Dev. Обычный `npm run start` запускает только Vite и не обслуживает `/api/admin/session`, `/api/project-images` и `/media/...`.
+
+API проектов задаётся отдельно через `VITE_API_URL`. Если запись и удаление проектов на этом API не защищены серверной авторизацией, их нужно защитить отдельно: вход в админку на Netlify не ограничивает прямые запросы к другому серверу.

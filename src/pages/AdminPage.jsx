@@ -13,7 +13,15 @@ import LogoutIcon from '@mui/icons-material/Logout';
 
 const API = `${import.meta.env.VITE_API_URL}/project`;
 const FEEDBACK_API = `${import.meta.env.VITE_API_URL}/feedback`;
-const ADMIN_PASSWORD = 'admin5cord';
+const SESSION_API = '/api/admin/session';
+const IMAGE_API = '/api/project-images';
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
+const IMAGE_FIELDS = [
+    { key: 'miniI', label: 'Иконка' },
+    { key: 'fullI', label: 'Полное изображение' },
+    { key: 'pcImg', label: 'Скриншот ПК' },
+];
 
 const PROJECT_TYPES = [
     { value: 'pet', label: 'Пет-проект' },
@@ -38,9 +46,10 @@ const emptyForm = {
 };
 
 export function AdminPage() {
-    const [authed, setAuthed] = useState(() => sessionStorage.getItem('admin_auth') === '1');
+    const [authed, setAuthed] = useState(null);
     const [password, setPassword] = useState('');
-    const [loginError, setLoginError] = useState(false);
+    const [loginError, setLoginError] = useState('');
+    const [loginLoading, setLoginLoading] = useState(false);
 
     const [tab, setTab] = useState('projects');
 
@@ -55,11 +64,24 @@ export function AdminPage() {
     const [editingId, setEditingId] = useState(null);
     const [form, setForm] = useState(emptyForm);
     const [saving, setSaving] = useState(false);
+    const [uploadingField, setUploadingField] = useState(null);
 
     const [deleteId, setDeleteId] = useState(null);
     const [deleteTitle, setDeleteTitle] = useState('');
 
     const [snack, setSnack] = useState({ open: false, msg: '', severity: 'success' });
+
+    useEffect(() => {
+        let mounted = true;
+        axios.get(SESSION_API, { withCredentials: true })
+            .then(({ data }) => { if (mounted) setAuthed(Boolean(data.authenticated)); })
+            .catch((error) => {
+                if (!mounted) return;
+                setAuthed(false);
+                if (error.response?.status === 503) setLoginError(error.response.data?.error || 'Доступ к админке не настроен.');
+            });
+        return () => { mounted = false; };
+    }, []);
 
     useEffect(() => {
         if (authed) { fetchProjects(); fetchFeedbacks(); }
@@ -100,19 +122,51 @@ export function AdminPage() {
         }
     };
 
-    const handleLogin = () => {
-        if (password === ADMIN_PASSWORD) {
-            sessionStorage.setItem('admin_auth', '1');
+    const handleLogin = async () => {
+        if (!password || loginLoading) return;
+        setLoginLoading(true);
+        setLoginError('');
+        try {
+            await axios.post(SESSION_API, { password }, { withCredentials: true });
             setAuthed(true);
-        } else {
-            setLoginError(true);
+            setPassword('');
+        } catch (error) {
+            setLoginError(error.response?.data?.error || 'Не удалось войти. Проверьте подключение к Netlify.');
+        } finally {
+            setLoginLoading(false);
         }
     };
 
-    const handleLogout = () => {
-        sessionStorage.removeItem('admin_auth');
-        setAuthed(false);
-        setPassword('');
+    const handleLogout = async () => {
+        try {
+            await axios.delete(SESSION_API, { withCredentials: true });
+            setAuthed(false);
+            setPassword('');
+        } catch {
+            showSnack('Не удалось выйти. Попробуйте ещё раз.', 'error');
+        }
+    };
+
+    const handleImageUpload = async (field, file) => {
+        if (!file) return;
+        if (file.size > MAX_IMAGE_BYTES) {
+            showSnack('Изображение должно быть не больше 4 МБ.', 'error');
+            return;
+        }
+
+        const data = new FormData();
+        data.append('file', file);
+        setUploadingField(field);
+        try {
+            const response = await axios.post(IMAGE_API, data, { withCredentials: true });
+            setForm((prev) => ({ ...prev, [field]: response.data.url }));
+            showSnack('Изображение загружено. Сохраните проект.', 'success');
+        } catch (error) {
+            if (error.response?.status === 401) setAuthed(false);
+            showSnack(error.response?.data?.error || 'Не удалось загрузить изображение.', 'error');
+        } finally {
+            setUploadingField(null);
+        }
     };
 
     const openCreate = () => {
@@ -183,13 +237,12 @@ export function AdminPage() {
         { key: 'link', label: 'Ссылка (десктоп)' },
         { key: 'github', label: 'Ссылка на GitHub' },
         { key: 'linkPhone', label: 'Ссылка (мобайл)' },
-        { key: 'miniI', label: 'Иконка (URL)' },
-        { key: 'fullI', label: 'Полное изображение (URL)' },
-        { key: 'pcImg', label: 'Скриншот ПК (URL)' },
         { key: 'stack', label: 'Стек (через запятую)' },
     ];
 
-    const typeLabel = PROJECT_TYPES.find(t => t.value === form.type)?.label;
+    if (authed === null) {
+        return <Box sx={{ minHeight: '100vh', display: 'grid', placeItems: 'center', bgcolor: '#F0F0F0' }}><CircularProgress /></Box>;
+    }
 
     if (!authed) {
         return (
@@ -209,19 +262,20 @@ export function AdminPage() {
                         label="Пароль"
                         type="password"
                         value={password}
-                        onChange={(e) => { setPassword(e.target.value); setLoginError(false); }}
+                        onChange={(e) => { setPassword(e.target.value); setLoginError(''); }}
                         onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-                        error={loginError}
-                        helperText={loginError ? 'Неверный пароль' : ''}
+                        error={Boolean(loginError)}
+                        helperText={loginError}
                         sx={{ mb: 2 }}
                     />
                     <Button
                         fullWidth
                         variant="contained"
                         onClick={handleLogin}
+                        disabled={loginLoading || !password}
                         sx={{ bgcolor: '#1c1c1c', '&:hover': { bgcolor: '#333' }, fontFamily: 'Montserrat, sans-serif' }}
                     >
-                        Войти
+                        {loginLoading ? 'Вход...' : 'Войти'}
                     </Button>
                 </Paper>
             </Box>
@@ -401,7 +455,7 @@ export function AdminPage() {
             )}
 
             {/* Create / Edit dialog */}
-            <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
+            <Dialog open={dialogOpen} onClose={() => { if (!uploadingField) setDialogOpen(false); }} maxWidth="sm" fullWidth>
                 <DialogTitle sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}>
                     {editingId ? 'Редактировать проект' : 'Новый проект'}
                 </DialogTitle>
@@ -418,6 +472,36 @@ export function AdminPage() {
                             InputLabelProps={{ style: { fontFamily: 'Montserrat, sans-serif' } }}
                             inputProps={{ style: { fontFamily: 'Montserrat, sans-serif' } }}
                         />
+                    ))}
+                    {IMAGE_FIELDS.map(({ key, label }) => (
+                        <Box key={key} sx={{ border: '1px solid #ddd', borderRadius: 1, p: 2 }}>
+                            <Typography fontFamily="Montserrat, sans-serif" fontWeight={600} mb={1}>{label}</Typography>
+                            <Button component="label" variant="outlined" disabled={Boolean(uploadingField)} sx={{ mb: 1 }}>
+                                {uploadingField === key ? 'Загрузка...' : 'Выбрать изображение'}
+                                <input
+                                    hidden
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/webp,image/gif"
+                                    onChange={(e) => {
+                                        handleImageUpload(key, e.target.files?.[0]);
+                                        e.target.value = '';
+                                    }}
+                                />
+                            </Button>
+                            <Typography variant="caption" display="block" color="text.secondary" mb={1}>
+                                PNG, JPG, WebP или GIF, до 4 МБ
+                            </Typography>
+                            <TextField
+                                fullWidth
+                                size="small"
+                                label="URL изображения"
+                                value={form[key]}
+                                onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))}
+                            />
+                            {form[key] && (
+                                <Box component="img" src={form[key]} alt={label} sx={{ display: 'block', maxWidth: '100%', maxHeight: 160, mt: 1.5, objectFit: 'contain' }} />
+                            )}
+                        </Box>
                     ))}
                     <TextField
                         select
@@ -437,13 +521,13 @@ export function AdminPage() {
                     </TextField>
                 </DialogContent>
                 <DialogActions sx={{ px: 3, pb: 2 }}>
-                    <Button onClick={() => setDialogOpen(false)} sx={{ fontFamily: 'Montserrat, sans-serif', color: '#555' }}>
+                    <Button onClick={() => setDialogOpen(false)} disabled={Boolean(uploadingField)} sx={{ fontFamily: 'Montserrat, sans-serif', color: '#555' }}>
                         Отмена
                     </Button>
                     <Button
                         onClick={handleSave}
                         variant="contained"
-                        disabled={saving || !form.title.trim()}
+                        disabled={saving || Boolean(uploadingField) || !form.title.trim()}
                         sx={{ bgcolor: '#1c1c1c', '&:hover': { bgcolor: '#333' }, fontFamily: 'Montserrat, sans-serif' }}
                     >
                         {saving ? <CircularProgress size={18} sx={{ color: '#fff' }} /> : 'Сохранить'}

@@ -38,8 +38,8 @@ function About() {
                 <h1><b>Frontend-разработчик</b><br />
                     с 4 годами коммерческого опыта</h1>
                 <p className={cl.hero_sub}>
-                    Дмитрий Вайтович. Сейчас — Газпром нефть НТЦ: делаю корпоративные
-                    веб-продукты на React, TypeScript и Node.js.
+                    Дмитрий Вайтович. Сейчас работаю frontend-разработчиком в «Альянс айти»:
+                    создаю интерфейсы для средств автоматизации управления воздушным движением.
                 </p>
                 <div className={cl.container_myFace}><img src={MyFaceBig} alt="" /></div>
                 <div className={cl.container_tecnology}>
@@ -66,10 +66,23 @@ function About() {
                 <div className={cl.container_experience}>
                     <h1>Опыт работы</h1>
                     <Reveal className={cl.container_experience_description}>
-                        <p className={cl.title_experience}>Газпром нефть, НТЦ<br />Frontend-разработчик</p>
+                        <p className={cl.title_experience}>Альянс айти<br />Frontend-разработчик</p>
                         <div className={cl.cointainer_dates_work}>
-                            <p className={cl.dates_work}>Ноябрь 2025 — настоящее время</p>
-                            <p className={cl.dates_work}>(6 месяцев)</p>
+                            <p className={cl.dates_work}>Июль 2026 — настоящее время</p>
+                        </div>
+                        <div className={cl.experience_description}>
+                            <div>Разрабатываю интерфейсы для средств автоматизации управления воздушным движением.</div>
+                        </div>
+                    </Reveal>
+                </div>
+                <div className={cl.startBetween}>
+                    <img src={Star} alt="" />
+                </div>
+                <div className={cl.container_experience}>
+                    <Reveal className={cl.container_experience_description}>
+                        <p className={cl.title_experience}>Газпром нефть, НТЦ<br />Frontend-разработчик · проект по самозанятости</p>
+                        <div className={cl.cointainer_dates_work}>
+                            <p className={cl.dates_work}>Февраль 2026 — декабрь 2026</p>
                         </div>
                         <div className={cl.experience_description}>
                             <div>Разработал интерактивную деловую веб-игру для корпоративного обучения специалистов нефтегазовой отрасли с нуля. Платформа перевела обучение в интерактивный формат: специалисты отрабатывают полный цикл освоения месторождений в условиях ограниченного бюджета и командной конкуренции без реальных рисков.</div>
