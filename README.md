@@ -4,7 +4,7 @@
 
 ## Настройка Netlify
 
-В **Project configuration → Environment variables** добавьте переменные со scope **Functions**:
+В **Project configuration → Environment variables** добавьте переменные. На бесплатном плане оставьте scope по умолчанию; если Netlify предлагает выбор scope, включите **Functions**:
 
 - `ADMIN_PASSWORD` — новый длинный пароль для `/admin`.
 - `ADMIN_SESSION_SECRET` — случайная строка длиной от 32 символов для подписи сессий.
